@@ -62,60 +62,67 @@ static float xorFloat(float lo, float hi) {
     return lo + (float)(xorshift32() & 0xFFFF) / 65535.f * (hi - lo);
 }
 
-// Offsets - mutable for auto-scan, defaults from 2026-11-18
+// Offsets - mutable for auto-scan, defaults from 2026-12-12
 namespace Offsets {
-    constexpr uintptr_t ImageBase = 0x7FF69A1B0000;
+    constexpr uintptr_t ImageBase = 0x7FF669640000;
     namespace Globals {
-        inline uintptr_t LocalPlayer      = 0x1D3CF30;
-        inline uintptr_t HeroManager      = 0x1CFAA70;
-        inline uintptr_t MinionManager    = 0x1CFE0B8;
-        inline uintptr_t TurretManager    = 0x1D04798;
-        inline uintptr_t ObjectManager    = 0x1CFA920;
-        inline uintptr_t GameTime         = 0x1D08560;
-        inline uintptr_t MissileManager   = 0x1CFE0D0;
+        inline uintptr_t LocalPlayer      = 0x1CEB4E8;
+        inline uintptr_t HeroManager      = 0x1CAA0F0;
+        inline uintptr_t MinionManager    = 0x1CAA0F0;
+        inline uintptr_t TurretManager    = 0x1D04798;  // not in new dump, kept
+        inline uintptr_t ObjectManager    = 0x1CA9FA0;
+        inline uintptr_t GameTime         = 0x1CB43A8;
+        inline uintptr_t MissileManager   = 0x1CAA160;
         inline uintptr_t MissileContainer = 0x1CEE208;  // not in new dump, kept
-        inline uintptr_t NavGrid          = 0x1CFE010;
+        inline uintptr_t NavGrid          = 0x1CFE010;  // not in new dump, kept
         inline uintptr_t ViewPort         = 0x1CBBA50;  // not in new dump, kept
         inline uintptr_t MouseScreenVec2  = 0x1CBBA58;  // not in new dump, kept
         inline uintptr_t UnderMouseObj    = 0x1CBBC98;  // not in new dump, kept
-        inline uintptr_t HudInstance      = 0x1CFAAE0;
-        inline uintptr_t ChatManager      = 0x1CCDED0;  // not in new dump, kept
-        inline uintptr_t NetClient        = 0x1CFA940;
+        inline uintptr_t HudInstance      = 0x1CAA160;
+        inline uintptr_t ChatManager      = 0x1CADD48;
+        inline uintptr_t NetClient        = 0x1CA9FC0;
     }
     namespace GameObject {
-        constexpr uintptr_t IsDead              = 0x160; // IsDeadEncrypted in dump
-        inline uintptr_t Team                   = 0x15C;
-        constexpr uintptr_t Position            = 0x160;
-        constexpr uintptr_t Visible             = 0x210;
-        constexpr uintptr_t Visible2            = 0x218;
-        constexpr uintptr_t Mana                = 0x240;
-        constexpr uintptr_t MaxMana             = 0x270;
-        constexpr uintptr_t BoundingRadius      = 0x554;   // not in new dump, kept
-        constexpr uintptr_t ResourceSize        = 0x860;
-        constexpr uintptr_t Health              = 0x938;
+        constexpr uintptr_t TypeFlagsEnc        = 0xB8;
+        constexpr uintptr_t NetworkID           = 0x78;
+        inline uintptr_t Team                   = 0x154;
+        constexpr uintptr_t Position            = 0x158;
+        constexpr uintptr_t Visible             = 0x208;
+        constexpr uintptr_t Visible2            = 0x218;    // not in new dump, kept
+        constexpr uintptr_t Mana                = 0x238;
+        constexpr uintptr_t MaxMana             = 0x260;
+        constexpr uintptr_t BoundingRadius      = 0x554;    // not in new dump, kept
+        constexpr uintptr_t ResourceSize        = 0x860;    // not in new dump, kept
+        constexpr uintptr_t Targetable          = 0x798;
+        constexpr uintptr_t Health              = 0x928;
+        constexpr uintptr_t HealthDec           = 0x950;
+        constexpr uintptr_t HealthKey           = 0x958;
         constexpr uintptr_t MaxHealth           = 0x960;
-        constexpr uintptr_t Shield              = 0x9D0;   // not in new dump, kept
-        constexpr uintptr_t MagicShield         = 0xA20;   // not in new dump, kept
-        constexpr uintptr_t Block               = 0xD58;
-        constexpr uintptr_t BonusAD             = 0xEF8;
-        constexpr uintptr_t AttackSpeedScale    = 0xF74;
-        constexpr uintptr_t AttackSpeedMod      = 0xF98;
-        constexpr uintptr_t BaseAD              = 0xF9C;
-        constexpr uintptr_t BaseAP              = 0xFAC;
-        constexpr uintptr_t Armor               = 0xFC4;
-        constexpr uintptr_t MagicResist         = 0xFCC;
-        constexpr uintptr_t MoveSpeed           = 0xFDC;
-        constexpr uintptr_t AttackRange         = 0xFE4;
-        constexpr uintptr_t IsTargetable        = 0x10E0;  // not in new dump, kept
-        constexpr uintptr_t CharacterStats      = 0x1388;
-        constexpr uintptr_t BuffManager         = 0x25E8;
-        inline uintptr_t SpellBook              = 0x28B0;
-        constexpr uintptr_t CharacterDataStack  = 0x3638;  // not in new dump, kept
-        constexpr uintptr_t EncryptedWrapper    = 0x3788;
-        inline uintptr_t Name                   = 0x3898;
+        constexpr uintptr_t MaxHealthDec        = 0x978;
+        constexpr uintptr_t MaxHealthKey        = 0x980;
+        constexpr uintptr_t Shield              = 0x9D8;
+        constexpr uintptr_t MagicShield         = 0xA28;
+        constexpr uintptr_t Block               = 0xD58;    // not in new dump, kept
+        constexpr uintptr_t BonusAD             = 0xEF8;    // not in new dump, kept
+        constexpr uintptr_t AttackSpeedScale    = 0xF74;    // not in new dump, kept
+        constexpr uintptr_t AttackSpeedMod      = 0xF98;    // not in new dump, kept
+        constexpr uintptr_t BaseAD              = 0xF9C;    // not in new dump, kept
+        constexpr uintptr_t BaseAP              = 0xFAC;    // not in new dump, kept
+        constexpr uintptr_t Armor               = 0xFC4;    // not in new dump, kept
+        constexpr uintptr_t MagicResist         = 0xFCC;    // not in new dump, kept
+        constexpr uintptr_t MoveSpeed           = 0xFDC;    // not in new dump, kept
+        constexpr uintptr_t AttackRange         = 0xFE4;    // not in new dump, kept
+        constexpr uintptr_t IsTargetable        = 0x10E0;   // not in new dump, kept
+        constexpr uintptr_t ActionState         = 0x1480;
+        constexpr uintptr_t CharacterStats      = 0x1388;   // not in new dump, kept
+        constexpr uintptr_t BuffManager         = 0x2608;
+        inline uintptr_t SpellBook              = 0x28B0;   // not in new dump, kept
+        constexpr uintptr_t CharacterDataStack  = 0x3638;   // not in new dump, kept
+        constexpr uintptr_t EncryptedWrapper    = 0x3788;   // not in new dump, kept
+        inline uintptr_t Name                   = 0x38C8;
+        constexpr uintptr_t AIManager           = 0x37B8;
         constexpr uintptr_t Level               = 0x4080;
-        constexpr uintptr_t MinionType          = 0x4B39;  // not in new dump, kept
-        constexpr uintptr_t NetworkID           = 0x78;     // not in new dump, kept
+        constexpr uintptr_t MinionType          = 0x4B39;
     }
     namespace SpellBook {
         constexpr uintptr_t ActiveSpellCast = 0x90;
@@ -181,10 +188,36 @@ namespace Offsets {
         inline uintptr_t NamePointer        = 0;   // MSVC std::string SSO — probed
     }
     namespace FixedSpeed {
-        constexpr uintptr_t Accelerating    = 0x18F4DC0;
-        constexpr uintptr_t AcceleratingAlt = 0x18F4DF0;
-        constexpr uintptr_t FixedTime       = 0x18F4E20;
-        constexpr uintptr_t FixedSpeed      = 0x18F4E50;
+        constexpr uintptr_t Accelerating    = 0x18F4DC0;  // not in new dump, kept
+        constexpr uintptr_t AcceleratingAlt = 0x18F4DF0;  // not in new dump, kept
+        constexpr uintptr_t FixedTime       = 0x18F4E20;  // not in new dump, kept
+        constexpr uintptr_t FixedSpeed      = 0x18F4E50;  // not in new dump, kept
+    }
+    namespace Func {
+        constexpr uintptr_t GetAttackDelay          = 0x56F520;
+        constexpr uintptr_t GetAttackCastDelay      = 0x56F420;
+        constexpr uintptr_t CastSpellPosition       = 0x75A900;
+        constexpr uintptr_t GetSpellSlot            = 0x747900;
+        constexpr uintptr_t IsAlive                 = 0x2EB660;
+        constexpr uintptr_t GetPing                 = 0x647110;
+        constexpr uintptr_t PrintChatSys            = 0x961710;
+        constexpr uintptr_t GetAttackCastDelay_Arg2 = 0x40;
+    }
+    namespace Globals2 {
+        inline uintptr_t Renderer       = 0x1CADA80;
+        inline uintptr_t KeyStateArray  = 0x1D5E990;
+        inline uintptr_t ChatR8D        = 0x18FDCA8;
+    }
+    namespace HudMoveTarget {
+        constexpr uintptr_t EncPtr = 0x50;
+        constexpr int       Ror    = 55;
+        constexpr uint64_t  XorKey = 0xA60152E7ULL;
+        constexpr uint64_t  SubKey = 0x8FCFD010ULL;
+    }
+    // TypeFlags: ROR4(enc, 20) ADD 0xFFF0CA25
+    inline uint32_t DecryptTypeFlags(uintptr_t obj) {
+        uint32_t enc = *(uint32_t*)(obj + GameObject::TypeFlagsEnc);
+        return _rotr(enc, 20) + 0xFFF0CA25u;
     }
 }
 
